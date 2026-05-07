@@ -12,6 +12,7 @@ const Product = ({ headline }) => {
         setVisibleProduts((prev) => prev + 4)
     }
 
+
     return (
         <div>
             <div className=' container '>

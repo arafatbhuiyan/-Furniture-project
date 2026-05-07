@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useContext } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { FaShoppingCart, FaBars, FaRegTimesCircle } from "react-icons/fa";
 import './navbar.css';
+import { CartContext } from '../context/CartContext';
 
 const navItems = [
   { path: "/", label: "Furniture" },
@@ -30,6 +31,8 @@ const NavLinks = ({ onLinkClick }) => (
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { cartItems } = useContext(CartContext);
+
 
   const toggleMenu = () => setMenuOpen(prev => !prev);
 
@@ -55,10 +58,10 @@ const Navbar = () => {
           </div>
 
           {/* Shopping cart */}
-          <div className='hidden md:block cursor-pointer relative'>
+          <Link to="/cart" className='hidden md:block cursor-pointer relative'>
             <FaShoppingCart className='text-2xl' />
-            <sup className='absolute top-0 -right-2 bg-amber-700 w-4 h-4 text-white rounded-full flex items-center justify-center'>0</sup>
-          </div>
+            <sup className='absolute top-0 -right-2 bg-amber-700 w-4 h-4 text-white rounded-full flex items-center justify-center'>{cartItems.length}</sup>
+          </Link>
 
           {/* Mobile menu toggle */}
           <div className='md:hidden cursor-pointer text-2xl z-50' onClick={toggleMenu}>

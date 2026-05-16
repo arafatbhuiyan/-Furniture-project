@@ -1,6 +1,5 @@
 import React, { useContext } from "react";
 import { getImgUrl } from "../../utils/getImgUrl";
-import Product from "./Product";
 import Rating from "../../component/Rating";
 import { FaPlus } from "react-icons/fa6";
 import { CartContext } from "../../context/CartContext";
@@ -19,8 +18,8 @@ const ProductCard = ({ product }) => {
       </div>
       <div className=" bg-white dark:bg-black">
         <h4 className="text-base mb-1">{product.category}</h4>
-        <h3 className="font-semibold text-xl mb-2">{Product.name}</h3>
-        <Rating rating="product.rating" />
+        <h3 className="font-semibold text-xl mb-2">{product.name}</h3>
+        <Rating rating={product.rating} />
         <div className=" mt-5 flex justify-between items-center">
           <p className=" text-black dark:text-white font-bold text-lg">
             <sup>$</sup> <span>{product.price}</span>

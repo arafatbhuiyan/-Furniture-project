@@ -8,7 +8,8 @@ const Cart = () => {
     const totalPrice = cartItems.reduce((total, item) => total + item.price, 0);
 
     return (
-        <div className='container mx-auto px-4 py-24'>
+        <div className='bg-[#ccd5ae]'>
+            <div className='container mx-auto px-4 py-24 '>
             <h2 className='text-center font-bold text-4xl mb-14'>Your Cart</h2>
 
             {cartItems.length === 0 ? (
@@ -57,6 +58,8 @@ const Cart = () => {
                 </div>
             )}
         </div>
+        </div>
+        
     );
 };
 
